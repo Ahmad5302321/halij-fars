@@ -19,7 +19,7 @@ textarea{min-height:75px;resize:vertical}.grid{display:grid;grid-template-column
 <body>
 <header><div class="wrap head"><h1>پنل مدیریت خلیج فارس</h1><a href="./">بازگشت به سایت ↗</a></div></header>
 <main class="wrap">
-<section class="panel" id="setupNotice"><h2>راه‌اندازی اولیه لازم است</h2><p>این پنل به پروژه Supabase متصل می‌شود. تا زمانی که نشانی پروژه و کلید عمومی آن تنظیم نشده و سیاست‌های امنیتی دیتابیس اجرا نشده باشند، ورود و ذخیره‌سازی فعال نیست.</p><p class="muted">هیچ رمز مدیریتی در این فایل قرار نمی‌گیرد. کلید service_role را هرگز در سایت قرار ندهید.</p></section>
+<section class="panel" id="setupNotice"><h2>راه‌اندازی اولیه لازم است</h2><p>این پنل به پروژه Supabase متصل می‌شود. تا زمانی که نشانی پروژه و کلید عمومی آن تنظیم نشده و سیاست‌های امنیتی دیتابیس اجرا نشده باشند، ورود و ذخیره‌سازی فعال نیست. ابتدا راهنمای <a href="./README.md" target="_blank" rel="noopener">راه‌اندازی پنل</a> و فایل <a href="./supabase-setup.sql" target="_blank" rel="noopener">ساخت دیتابیس امن</a> را اجرا کنید.</p><p class="muted">هیچ رمز مدیریتی در این فایل قرار نمی‌گیرد. کلید service_role را هرگز در سایت قرار ندهید.</p></section>
 <section class="panel" id="loginPanel"><h2>ورود مدیر</h2><div class="grid"><div><label for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" placeholder="ایمیل حساب مدیر"></div><div><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور"></div></div><button class="btn" id="loginBtn">ورود به پنل</button><div class="msg" id="loginMsg" role="status"></div></section>
 <section class="panel hidden" id="dashboard">
 <div class="head"><h2>مدیریت درخواست‌ها</h2><button class="btn alt" id="logoutBtn">خروج امن</button></div>
