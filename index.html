@@ -4,95 +4,134 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b2340">
-  <title>اعتبارسنجی خلیج فارس | راهنمای دریافت گزارش اعتباری</title>
-  <meta name="description" content="خدمات و راهنمای اعتبارسنجی بانکی و دریافت گزارش اعتباری در خلیج فارس">
+  <title>اعتبارسنجی خلیج فارس | راهنمای گزارش اعتباری</title>
+  <meta name="description" content="راهنمای دریافت، مشاهده و بررسی گزارش اعتبارسنجی بانکی از مسیرهای معتبر">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-    :root{--navy:#0b2340;--blue:#145b91;--gold:#e8b95b;--ink:#182638;--muted:#637386;--paper:#f5f8fb;--line:#e5ebf1}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    :root{--navy:#0b2340;--blue:#145b91;--gold:#e8b95b;--ink:#182638;--muted:#637386;--paper:#f5f8fb;--line:#e5ebf1;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
     body{margin:0;background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
     a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-    header{background:var(--navy);color:#fff}
-    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px}
+    header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 5px 20px #06172a22}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:18px}
     .mark{width:43px;height:43px;border:1px solid #ffffff55;border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:23px}
-    .navlinks{display:flex;gap:26px;color:#d8e4ef;font-size:14px}
-    .navlinks a:hover{color:var(--gold)}
-    .hero{background:linear-gradient(125deg,#0b2340 0%,#123e66 62%,#17618e 100%);color:white;padding:76px 0 90px;position:relative;overflow:hidden}
+    .navlinks{display:flex;gap:24px;color:#d8e4ef;font-size:14px}.navlinks a:hover{color:var(--gold)}
+    .hero{background:linear-gradient(125deg,#0b2340 0%,#123e66 62%,#17618e 100%);color:white;padding:66px 0 72px;position:relative;overflow:hidden}
     .hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff18;border-radius:50%;left:-110px;top:-180px;box-shadow:0 0 0 42px #ffffff08,0 0 0 84px #ffffff05}
-    .hero-grid{display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:50px;position:relative;z-index:1}
-    .eyebrow{color:var(--gold);font-weight:700;font-size:14px;letter-spacing:.2px}
-    h1{font-size:clamp(30px,5vw,48px);line-height:1.55;margin:14px 0 16px;font-weight:900}
-    .hero p{color:#dce8f2;max-width:650px;margin:0 0 27px}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:42px;position:relative;z-index:1}
+    .eyebrow{color:var(--gold);font-weight:800;font-size:14px}
+    h1{font-size:clamp(29px,5vw,46px);line-height:1.55;margin:12px 0 15px;font-weight:900}
+    .hero p{color:#dce8f2;max-width:650px;margin:0 0 24px}
     .actions{display:flex;gap:12px;flex-wrap:wrap}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:12px;font-weight:700;border:1px solid transparent;transition:.2s}
+    .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:12px 21px;border-radius:12px;font-weight:800;border:1px solid transparent;transition:.2s;cursor:pointer}
     .primary{background:var(--gold);color:#182638}.primary:hover{background:#f3ce7d;transform:translateY(-2px)}
     .secondary{border-color:#ffffff66;color:#fff}.secondary:hover{background:#ffffff12}
-    .hero-card{background:#ffffff12;border:1px solid #ffffff2b;border-radius:24px;padding:28px;backdrop-filter:blur(8px)}
-    .card-icon{width:54px;height:54px;border-radius:17px;background:#e8b95b20;color:var(--gold);display:grid;place-items:center;font-size:27px;margin-bottom:17px}
+    .hero-card{background:#ffffff12;border:1px solid #ffffff2b;border-radius:24px;padding:26px;backdrop-filter:blur(8px)}
+    .card-icon{width:54px;height:54px;border-radius:17px;background:#e8b95b20;color:var(--gold);display:grid;place-items:center;font-size:27px;margin-bottom:14px}
     .hero-card h2{font-size:20px;margin:0 0 8px}.hero-card p{font-size:14px;margin:0;color:#d6e2ed}
-    section{padding:65px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 34px}
-    .section-head h2{font-size:29px;margin:0 0 8px;color:var(--navy)}.section-head p{color:var(--muted);margin:0}
-    .service{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 10px 30px #19365308}
-    .service-top{display:flex;align-items:center;gap:15px;margin-bottom:15px}
+    section{padding:58px 0}.section-head{text-align:center;max-width:720px;margin:0 auto 30px}
+    .section-head h2{font-size:28px;margin:0 0 8px;color:var(--navy)}.section-head p{color:var(--muted);margin:0}
+    .service{background:#fff;border:1px solid var(--line);border-radius:20px;padding:27px;box-shadow:0 10px 30px #19365308}
+    .service-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
     .service-icon{width:50px;height:50px;border-radius:15px;background:#eaf2f9;color:var(--blue);display:grid;place-items:center;font-size:25px}
-    .service h3{margin:0;font-size:20px;color:var(--navy)}.service p{color:var(--muted);margin:0 0 18px}
-    .tag{display:inline-block;background:#fff5df;color:#89611c;padding:5px 11px;border-radius:30px;font-size:12px;font-weight:700}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px}
-    .num{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:var(--navy);color:var(--gold);font-weight:800}
-    .step h3{font-size:17px;margin:13px 0 5px}.step p{font-size:14px;color:var(--muted);margin:0}
-    .notice{background:#edf4f9;border-right:4px solid var(--blue);padding:18px 20px;border-radius:12px;color:#41566b;font-size:13px;margin-top:24px}
-    footer{background:#081a2e;color:#c5d1dc;padding:28px 0;font-size:13px}
-    .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    @media(max-width:760px){.nav{height:70px}.navlinks{display:none}.hero{padding:55px 0 65px}.hero-grid{grid-template-columns:1fr;gap:30px}.hero-card{max-width:480px}.steps{grid-template-columns:1fr}.section-head h2{font-size:25px}section{padding:48px 0}}
+    .service h3{margin:0;font-size:20px;color:var(--navy)}.service p{color:var(--muted);margin:0 0 17px}
+    .tag{display:inline-block;background:#fff5df;color:#89611c;padding:4px 11px;border-radius:30px;font-size:12px;font-weight:800}
+    .service-actions{display:flex;gap:10px;flex-wrap:wrap}.service-actions .primary{background:var(--navy);color:#fff}.service-actions .outline{border-color:#cbd7e2;color:var(--navy)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+    .num{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:var(--navy);color:var(--gold);font-weight:900}
+    .step h3{font-size:17px;margin:12px 0 5px}.step p{font-size:14px;color:var(--muted);margin:0}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+    .info h3{color:var(--navy);margin:0 0 9px;font-size:18px}.info p,.info li{color:var(--muted);font-size:14px}
+    .info ul{padding-right:20px;margin:8px 0}
+    .notice{background:#fff7e6;border-right:4px solid var(--gold);padding:17px 19px;border-radius:12px;color:#654d21;font-size:13px;margin-top:20px}
+    .safe{background:#edf4f9;border-right:4px solid var(--blue);padding:17px 19px;border-radius:12px;color:#41566b;font-size:13px;margin-top:16px}
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+    summary{font-weight:800;color:var(--navy);cursor:pointer}
+    details p{font-size:14px;color:var(--muted);margin:10px 0 0}
+    footer{background:#081a2e;color:#c5d1dc;padding:27px 0;font-size:13px}
+    .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    @media(max-width:760px){.nav{min-height:68px}.navlinks{display:none}.hero{padding:48px 0 56px}.hero-grid{grid-template-columns:1fr;gap:25px}.hero-card{max-width:480px}.steps,.info-grid,.faq{grid-template-columns:1fr}.section-head h2{font-size:24px}section{padding:44px 0}.service{padding:21px}.btn{width:100%}}
   </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#"><span class="mark">خ</span><span>اعتبارسنجی خلیج فارس</span></a>
-    <nav class="navlinks"><a href="#service">خدمات</a><a href="#steps">مراحل کار</a><a href="#about">درباره ما</a></nav>
+    <nav class="navlinks"><a href="#service">دریافت گزارش</a><a href="#steps">مراحل کار</a><a href="#guide">راهنما</a><a href="#faq">سؤالات متداول</a></nav>
   </div>
 </header>
 <main>
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">شفافیت مالی، تصمیم‌گیری آگاهانه</div>
-        <h1>تصویر روشن‌تری از<br>اعتبار بانکی خود داشته باشید</h1>
-        <p>در خلیج فارس، مسیر آشنایی با گزارش اعتباری و وضعیت اعتبار بانکی را ساده و روشن دنبال کنید. راهنمایی مرحله‌به‌مرحله برای دریافت و بررسی گزارش اعتباری.</p>
-        <div class="actions"><a class="btn primary" href="#service">مشاهده خدمات</a><a class="btn secondary" href="#steps">آشنایی با مراحل</a></div>
+        <div class="eyebrow">راهنمای ساده و شفاف اعتبارسنجی</div>
+        <h1>از وضعیت اعتبار بانکی خود آگاه شوید</h1>
+        <p>در خلیج فارس مسیر دریافت و بررسی گزارش اعتباری را ساده‌تر دنبال کنید. برای مشاهده گزارش شخصی، به سامانه ارائه‌دهنده معتبر هدایت می‌شوید و اطلاعات هویتی شما در این وب‌سایت دریافت یا ذخیره نمی‌شود.</p>
+        <div class="actions"><a class="btn primary" href="#service">دریافت گزارش اعتباری</a><a class="btn secondary" href="#steps">مشاهده مراحل</a></div>
       </div>
       <aside class="hero-card">
         <div class="card-icon">▤</div>
-        <h2>اعتبارسنجی بانکی</h2>
-        <p>خدمت اصلی وب‌سایت؛ راهنمای دریافت گزارش اعتباری و شناخت عوامل مؤثر بر رتبه اعتباری.</p>
+        <h2>گزارش اعتبارسنجی بانکی</h2>
+        <p>گزارشی برای آشنایی با سابقه اعتباری و تعهدات مالی؛ تصمیم نهایی درباره اعطای وام با بانک یا مؤسسه اعتباردهنده است.</p>
       </aside>
     </div>
   </section>
+
   <section id="service">
     <div class="wrap">
-      <div class="section-head"><h2>خدمات خلیج فارس</h2><p>در حال حاضر تمرکز مجموعه بر راهنمایی و خدمات مرتبط با اعتبارسنجی بانکی است.</p></div>
+      <div class="section-head"><h2>خدمت اصلی خلیج فارس</h2><p>برای دریافت گزارش، از درگاه ارائه‌دهنده خدمت استفاده کنید.</p></div>
       <article class="service">
-        <div class="service-top"><div class="service-icon">▣</div><div><h3>اعتبارسنجی بانکی</h3><span class="tag">خدمت اصلی</span></div></div>
-        <p>با گزارش اعتباری می‌توانید وضعیت سابقه بازپرداخت تسهیلات و تعهدات مالی خود را بهتر بشناسید. اطلاعات و مراحل دریافت گزارش به‌زودی در همین بخش تکمیل می‌شود.</p>
-        <a class="btn primary" href="#steps">راهنمای مراحل دریافت</a>
+        <div class="service-top"><div class="service-icon">▣</div><div><h3>دریافت گزارش اعتبارسنجی</h3><span class="tag">خدمت اصلی</span></div></div>
+        <p>سامانه اعتباریتو از بسترهای معرفی‌شده برای دریافت گزارش اعتبارسنجی است. با انتخاب دکمه زیر، از سایت خلیج فارس خارج می‌شوید و وارد سامانه ارائه‌دهنده می‌شوید. مراحل احراز هویت و پرداخت احتمالی، در همان سامانه انجام می‌شود.</p>
+        <div class="service-actions">
+          <a class="btn primary" href="https://etebarito.nics.ir/" target="_blank" rel="noopener noreferrer">ورود به سامانه اعتباریتو ↗</a>
+          <a class="btn outline" href="https://www.ics24.ir/" target="_blank" rel="noopener noreferrer">وب‌سایت شرکت اعتبارسنجی ایران ↗</a>
+        </div>
+        <div class="safe"><strong>حفاظت از اطلاعات:</strong> کد ملی، رمز، رمز یک‌بارمصرف، اطلاعات کارت بانکی یا تصویر مدارک را در سایت خلیج فارس یا برای افراد ناشناس ارسال نکنید. اطلاعات لازم را فقط در دامنه رسمی سامانه‌ای که خودتان بررسی کرده‌اید وارد کنید.</div>
       </article>
-      <div class="notice" id="about"><strong>توجه:</strong> این وب‌سایت در حال راه‌اندازی است و در حال حاضر به سامانه بانک مرکزی یا سامانه اعتبارسنجی متصل نیست. هیچ اطلاعات هویتی یا بانکی در این صفحه وارد نکنید. دریافت گزارش باید از مسیرهای رسمی و مجاز انجام شود.</div>
     </div>
   </section>
+
   <section id="steps">
     <div class="wrap">
-      <div class="section-head"><h2>مسیر دریافت گزارش اعتباری</h2><p>نمای کلی مراحل؛ جزئیات و مسیرهای رسمی پس از تکمیل بررسی و اضافه خواهند شد.</p></div>
+      <div class="section-head"><h2>مراحل دریافت گزارش</h2><p>این مراحل راهنمای کلی هستند؛ جزئیات نهایی را در سامانه ارائه‌دهنده دنبال کنید.</p></div>
       <div class="steps">
-        <article class="step"><div class="num">۱</div><h3>شناخت خدمت</h3><p>با مفهوم گزارش اعتباری و کاربرد آن در تصمیم‌های بانکی آشنا شوید.</p></article>
-        <article class="step"><div class="num">۲</div><h3>مراجعه به مسیر مجاز</h3><p>درخواست گزارش را فقط از درگاه رسمی یا ارائه‌دهنده مجاز ثبت کنید.</p></article>
-        <article class="step"><div class="num">۳</div><h3>بررسی گزارش</h3><p>سوابق و عوامل اثرگذار بر وضعیت اعتباری را با دقت بررسی کنید.</p></article>
+        <article class="step"><div class="num">۱</div><h3>ورود به سامانه</h3><p>روی دکمه ورود به اعتباریتو بزنید و نشانی دامنه را پیش از واردکردن اطلاعات بررسی کنید.</p></article>
+        <article class="step"><div class="num">۲</div><h3>احراز هویت و ثبت درخواست</h3><p>طبق راهنمای همان سامانه، مراحل شناسایی و ثبت درخواست گزارش خودتان را انجام دهید.</p></article>
+        <article class="step"><div class="num">۳</div><h3>دریافت و بررسی گزارش</h3><p>گزارش را دریافت کنید و سوابق، تعهدات و مواردی را که نیاز به پیگیری دارند بررسی کنید.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <div class="section-head"><h2>راهنمای خواندن گزارش اعتباری</h2><p>گزارش را فقط به یک عدد یا رتبه خلاصه نکنید؛ جزئیات آن هم اهمیت دارد.</p></div>
+      <div class="info-grid">
+        <article class="info"><h3>چه مواردی را بررسی کنیم؟</h3><ul><li>وضعیت بازپرداخت تسهیلات و اقساط</li><li>تعهدات و بدهی‌های ثبت‌شده</li><li>سوابق چک و موارد مرتبط، در صورت درج در گزارش</li><li>تاریخ به‌روزرسانی و تعداد استعلام‌ها</li></ul></article>
+        <article class="info"><h3>چه چیزهایی بر وضعیت اعتباری اثر می‌گذارند؟</h3><p>نحوه انجام تعهدات مالی و بازپرداخت به‌موقع، سوابق تسهیلات و چک و داده‌هایی که طبق ضوابط در مدل اعتبارسنجی استفاده می‌شوند، می‌توانند در ارزیابی اثر داشته باشند. جزئیات دقیق را از توضیحات گزارش رسمی بخوانید.</p></article>
+        <article class="info"><h3>اگر اطلاعات گزارش اشتباه بود</h3><p>مدارک مربوط به مورد اختلاف را نگه دارید و از مسیر اعتراض یا پشتیبانی رسمی معرفی‌شده در سامانه صادرکننده گزارش پیگیری کنید. خلیج فارس فعلاً امکان ثبت یا اصلاح مستقیم گزارش را ندارد.</p></article>
+        <article class="info"><h3>آیا رتبه خوب، وام را تضمین می‌کند؟</h3><p>خیر. رتبه اعتباری فقط یکی از عوامل ارزیابی است. تصمیم نهایی به مقررات، سیاست اعتباری و شرایط بانک یا ارائه‌دهنده تسهیلات بستگی دارد.</p></article>
+      </div>
+      <div class="notice"><strong>توجه مهم:</strong> خلیج فارس یک وب‌سایت راهنماست و در حال حاضر اتصال فنی مستقیم به بانک مرکزی یا پایگاه داده شرکت اعتبارسنجی ندارد. هیچ رتبه یا گزارش اعتباری در این سایت محاسبه یا صادر نمی‌شود.</div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><h2>سؤالات متداول</h2><p>پاسخ کوتاه به پرسش‌های رایج درباره گزارش اعتباری.</p></div>
+      <div class="faq">
+        <details><summary>آیا خلیج فارس خودش گزارش صادر می‌کند؟</summary><p>خیر. در نسخه فعلی، سایت راهنمای کاربر است و برای دریافت گزارش به سامانه ارائه‌دهنده هدایت می‌کند.</p></details>
+        <details><summary>آیا دریافت گزارش به معنی تأیید وام است؟</summary><p>خیر. تصمیم پرداخت تسهیلات با بانک یا مؤسسه اعتباردهنده است.</p></details>
+        <details><summary>اگر سابقه‌ای در گزارش نادرست بود چه کنم؟</summary><p>از مسیر رسمی اعتراض یا پشتیبانی صادرکننده گزارش اقدام کنید و مدارک خود را نگه دارید.</p></details>
+        <details><summary>آیا باید اطلاعات بانکی‌ام را به خلیج فارس بدهم؟</summary><p>خیر. این وب‌سایت نباید رمز، کد پیامکی، اطلاعات کارت یا مدارک هویتی شما را دریافت کند.</p></details>
       </div>
     </div>
   </section>
 </main>
-<footer><div class="wrap foot"><span>© اعتبارسنجی خلیج فارس</span><span>نسخه اولیه وب‌سایت — در حال توسعه</span></div></footer>
+<footer><div class="wrap foot"><span>© اعتبارسنجی خلیج فارس</span><span>راهنمای مستقل دریافت گزارش اعتباری</span></div></footer>
 </body>
 </html>
