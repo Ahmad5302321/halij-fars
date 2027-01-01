@@ -4,16 +4,20 @@
 
 ## صفحات
 - `index.html`: صفحه عمومی راهنما و لینک‌های ارائه‌دهندگان خدمت
-- `admin.html`: پنل مدیریت درخواست‌ها (نیازمند پیکربندی Supabase)
-- `supabase-setup.sql`: ساخت جداول و سیاست‌های امنیتی دیتابیس
+- `admin.html`: پنل مدیریت درخواست‌ها با Firebase Authentication و Cloud Firestore
+- `firestore.rules`: قوانین امنیتی دیتابیس؛ فقط شناسه مدیر تعیین‌شده دسترسی دارد
 
-## فعال‌سازی پنل مدیریت
-پنل مدیریت بدون سرویس دیتابیس و حساب مدیر، عمداً غیرفعال می‌ماند. برای فعال‌سازی:
-1. یک پروژه در Supabase بسازید.
-2. در SQL Editor محتوای `supabase-setup.sql` را اجرا کنید.
-3. در Authentication یک کاربر مدیر بسازید و UUID او را در دستور INSERT کامنت‌شده فایل SQL قرار دهید و همان دستور را اجرا کنید.
-4. Project URL و کلید عمومی anon/publishable را در دو ثابت `SUPABASE_URL` و `SUPABASE_ANON_KEY` داخل `admin.html` قرار دهید.
-5. هرگز کلید `service_role` یا رمز مدیر را در فایل‌های عمومی سایت قرار ندهید.
+## راه‌اندازی Firebase
+1. در https://console.firebase.google.com یک پروژه بسازید.
+2. در Project settings، بخش Your apps، یک برنامه Web ثبت کنید و مقادیر `apiKey`، `authDomain`، `projectId` و `appId` را بردارید.
+3. از بخش Authentication، روش Email/Password را فعال و حساب مدیر را ایجاد کنید.
+4. شناسه UID حساب مدیر را از بخش Users بردارید.
+5. در فایل `admin.html` مقادیر `PASTE_FIREBASE_WEB_API_KEY`، `PASTE_PROJECT_ID`، `PASTE_FIREBASE_APP_ID` و `PASTE_ADMIN_USER_UID` را جایگزین کنید.
+6. در Cloud Firestore یک دیتابیس بسازید. از بخش Rules، محتوای فایل `firestore.rules` را جای‌گذاری کنید و در آن نیز `PASTE_ADMIN_USER_UID` را با همان UID جایگزین کنید.
+7. سایت GitHub Pages را دوباره باز کنید و با حساب مدیر وارد شوید.
 
-## نکته مهم
-GitHub Pages فقط فایل‌های ایستا را میزبانی می‌کند. این پروژه در وضعیت فعلی اتصال بانکی مستقیم یا API اختصاصی اعتبارسنجی ندارد؛ سایت کاربر را به وب‌سایت‌های ارائه‌دهنده هدایت می‌کند. اطلاعات حساس بانکی و رمز یک‌بارمصرف نباید در فرم‌ها یا پیام‌رسان‌ها دریافت شود.
+## امنیت
+- هیچ رمز عبور یا کلید service account را در کد قرار ندهید.
+- تنظیمات Firebase Web App عمومی هستند؛ دسترسی داده‌ها باید با Authentication و Firestore Security Rules محدود شود.
+- قوانین فعلی فقط به UID مدیر مشخص‌شده اجازه خواندن، ساختن، ویرایش و حذف اسناد مجموعه requests را می‌دهد.
+- سایت فعلاً سرویس راهنمای اعتبارسنجی است و به بانک یا پایگاه رسمی اعتبارسنجی اتصال مستقیم ندارد.
