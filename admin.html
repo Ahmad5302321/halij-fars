@@ -6,69 +6,74 @@
 <title>پنل مدیریت | خلیج فارس</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-:root{--navy:#0b2340;--blue:#145b91;--gold:#e8b95b;--paper:#f3f6fa;--ink:#192a3b;--muted:#667789;--line:#e1e8ef}
+:root{--navy:#0b2340;--gold:#e8b95b;--paper:#f3f6fa;--ink:#192a3b;--muted:#667789;--line:#e1e8ef}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);line-height:1.8}
 header{background:var(--navy);color:white;padding:17px 0}.wrap{width:min(1050px,92%);margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:12px}.head a{color:#fff;text-decoration:none}
 main{padding:32px 0}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:18px;box-shadow:0 8px 25px #19365308}
 h1{font-size:23px;margin:0}h2{font-size:19px;margin:0 0 14px;color:var(--navy)}p{color:var(--muted)}
 label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #ccd7e2;border-radius:10px;font:inherit;background:#fff}
-textarea{min-height:75px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.btn{border:0;border-radius:10px;padding:10px 17px;background:var(--navy);color:white;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}.btn.alt{background:#eaf1f7;color:var(--navy)}.btn.warn{background:#8c3540}.hidden{display:none!important}.muted{font-size:13px;color:var(--muted)}.msg{margin-top:12px;font-size:14px;color:#8c3540}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f4f7fa;border-radius:12px;padding:14px}.stat b{display:block;font-size:23px;color:var(--navy)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--navy);background:#f6f8fa}.actions{display:flex;gap:7px;flex-wrap:wrap}.small{padding:6px 10px;margin:0;font-size:12px}.empty{text-align:center;padding:25px;color:var(--muted)}
+textarea{min-height:75px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.btn{border:0;border-radius:10px;padding:10px 17px;background:var(--navy);color:white;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}.btn.alt{background:#eaf1f7;color:var(--navy)}.hidden{display:none!important}.muted{font-size:13px;color:var(--muted)}.msg{margin-top:12px;font-size:14px;color:#8c3540}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f4f7fa;border-radius:12px;padding:14px}.stat b{display:block;font-size:23px;color:var(--navy)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--navy);background:#f6f8fa}.actions{display:flex;gap:7px;flex-wrap:wrap}.small{padding:6px 10px;margin:0;font-size:12px}.empty{text-align:center;padding:25px;color:var(--muted)}
 @media(max-width:650px){.grid,.stats{grid-template-columns:1fr}.panel{padding:17px}.head{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <header><div class="wrap head"><h1>پنل مدیریت خلیج فارس</h1><a href="./">بازگشت به سایت ↗</a></div></header>
 <main class="wrap">
-<section class="panel" id="setupNotice"><h2>راه‌اندازی اولیه لازم است</h2><p>این پنل به پروژه Supabase متصل می‌شود. تا زمانی که نشانی پروژه و کلید عمومی آن تنظیم نشده و سیاست‌های امنیتی دیتابیس اجرا نشده باشند، ورود و ذخیره‌سازی فعال نیست. ابتدا راهنمای <a href="./README.md" target="_blank" rel="noopener">راه‌اندازی پنل</a> و فایل <a href="./supabase-setup.sql" target="_blank" rel="noopener">ساخت دیتابیس امن</a> را اجرا کنید.</p><p class="muted">هیچ رمز مدیریتی در این فایل قرار نمی‌گیرد. کلید service_role را هرگز در سایت قرار ندهید.</p></section>
+<section class="panel" id="setupNotice"><h2>اتصال Firebase هنوز تنظیم نشده است</h2><p>برای فعال‌سازی، پروژه Firebase بسازید، برنامه وب ثبت کنید، Authentication با Email/Password و Cloud Firestore را فعال کنید؛ سپس مقادیر تنظیمات را در کد جایگزین کنید. راهنما در README پروژه است.</p><p class="muted">کلید خصوصی سرویس (service account) را هرگز در این سایت قرار ندهید.</p></section>
 <section class="panel" id="loginPanel"><h2>ورود مدیر</h2><div class="grid"><div><label for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" placeholder="ایمیل حساب مدیر"></div><div><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور"></div></div><button class="btn" id="loginBtn">ورود به پنل</button><div class="msg" id="loginMsg" role="status"></div></section>
 <section class="panel hidden" id="dashboard">
 <div class="head"><h2>مدیریت درخواست‌ها</h2><button class="btn alt" id="logoutBtn">خروج امن</button></div>
 <div class="stats"><div class="stat">کل درخواست‌ها<b id="total">۰</b></div><div class="stat">در انتظار پیگیری<b id="pending">۰</b></div><div class="stat">تکمیل‌شده<b id="done">۰</b></div></div>
 <div class="panel" style="margin-top:18px"><h2>ثبت درخواست جدید</h2><div class="grid"><div><label for="customer">نام مشتری</label><input id="customer" maxlength="100"></div><div><label for="phone">شماره تماس</label><input id="phone" maxlength="30" inputmode="tel"></div><div><label for="kind">موضوع درخواست</label><select id="kind"><option>راهنمای دریافت گزارش</option><option>پیگیری درخواست</option><option>سایر</option></select></div><div><label for="status">وضعیت</label><select id="status"><option value="new">جدید</option><option value="in_progress">در حال پیگیری</option><option value="done">تکمیل‌شده</option></select></div></div><label for="notes">توضیحات</label><textarea id="notes" maxlength="2000"></textarea><button class="btn" id="addBtn">ثبت درخواست</button><div class="msg" id="formMsg" role="status"></div></div>
-<h2>فهرست درخواست‌ها</h2><div class="tablewrap"><table><thead><tr><th>نام</th><th>تماس</th><th>موضوع</th><th>وضعیت</th><th>تاریخ</th><th>عملیات</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">در حال دریافت…</td></tr></tbody></table></div><div class="msg" id="dataMsg" role="status"></div>
-</section>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<h2>فهرست درخواست‌ها</h2><div class="tablewrap"><table><thead><tr><th>نام</th><th>تماس</th><th>موضوع</th><th>وضعیت</th><th>تاریخ</th><th>عملیات</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">پس از ورود، اطلاعات نمایش داده می‌شود.</td></tr></tbody></table></div><div class="msg" id="dataMsg" role="status"></div>
+</section></main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-/* عمداً خالی است: فقط Project URL و anon public key را پس از ساخت پروژه تنظیم کنید.
-   کلید service_role یا رمز مدیر را هرگز اینجا قرار ندهید. */
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
-const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+/* تنظیمات عمومی Firebase Web App را از Project settings کپی کنید.
+   این مقادیر محرمانه نیستند؛ امنیت واقعی با Authentication و Firestore Rules اعمال می‌شود. */
+const firebaseConfig = {
+  apiKey: "PASTE_FIREBASE_WEB_API_KEY",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  appId: "PASTE_FIREBASE_APP_ID"
+};
+const ADMIN_UID = "PASTE_ADMIN_USER_UID";
+const configured = !Object.values(firebaseConfig).some(v => String(v).includes("PASTE_")) && !ADMIN_UID.includes("PASTE_");
 const $ = id => document.getElementById(id);
-let client = null;
 const faStatus = {new:"جدید",in_progress:"در حال پیگیری",done:"تکمیل‌شده"};
+let auth=null, db=null;
 function message(id,text){$(id).textContent=text}
 function setup(){
- if(configured && window.supabase){client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);$("setupNotice").classList.add("hidden");}
- else {$("loginBtn").disabled=true;message("loginMsg","اتصال هنوز پیکربندی نشده است.");}
+ if(!configured){$("loginBtn").disabled=true;message("loginMsg","ابتدا تنظیمات Firebase و شناسه مدیر را طبق README وارد کنید.");return;}
+ if(!window.firebase){message("loginMsg","کتابخانه Firebase بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.");return;}
+ firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();$("setupNotice").classList.add("hidden");
 }
 async function showDashboard(){
- const {data:{user}}=await client.auth.getUser();
- if(!user){$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");return;}
- const {data:profile,error:pe}=await client.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
- if(pe || !profile){await client.auth.signOut();message("loginMsg","این حساب دسترسی مدیر ندارد.");return;}
+ const user=auth.currentUser;
+ if(!user || user.uid!==ADMIN_UID){$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");if(user){await auth.signOut();message("loginMsg","این حساب دسترسی مدیر ندارد.");}return;}
  $("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");await loadRows();
 }
 async function loadRows(){
- const {data,error}=await client.from("requests").select("*").order("created_at",{ascending:false});
- if(error){message("dataMsg","خطا در دریافت اطلاعات: "+error.message);return;}
- const rows=$("rows");rows.replaceChildren();
- const count=data.length, pending=data.filter(x=>x.status!=="done").length, done=data.filter(x=>x.status==="done").length;
- $("total").textContent=count.toLocaleString("fa-IR");$("pending").textContent=pending.toLocaleString("fa-IR");$("done").textContent=done.toLocaleString("fa-IR");
- if(!count){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.className="empty";td.textContent="هنوز درخواستی ثبت نشده است.";tr.append(td);rows.append(tr);return;}
- for(const item of data){
-  const tr=document.createElement("tr");
-  [item.customer_name,item.phone,item.request_type,faStatus[item.status]||item.status,new Date(item.created_at).toLocaleDateString("fa-IR")].forEach(v=>{const td=document.createElement("td");td.textContent=v||"—";tr.append(td)});
-  const td=document.createElement("td"),wrap=document.createElement("div");wrap.className="actions";
-  const select=document.createElement("select");Object.entries(faStatus).forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;select.append(o)});select.value=item.status;
-  const save=document.createElement("button");save.className="btn small";save.textContent="ذخیره وضعیت";save.addEventListener("click",async()=>{const {error}=await client.from("requests").update({status:select.value}).eq("id",item.id);message("dataMsg",error?"خطا: "+error.message:"وضعیت به‌روزرسانی شد.");if(!error)await loadRows()});
-  wrap.append(select,save);td.append(wrap);tr.append(td);rows.append(tr);
- }
+ try{
+  const snap=await db.collection("requests").orderBy("createdAt","desc").get();
+  const data=snap.docs.map(d=>({id:d.id,...d.data()}));const rows=$("rows");rows.replaceChildren();
+  $("total").textContent=data.length.toLocaleString("fa-IR");$("pending").textContent=data.filter(x=>x.status!=="done").length.toLocaleString("fa-IR");$("done").textContent=data.filter(x=>x.status==="done").length.toLocaleString("fa-IR");
+  if(!data.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.className="empty";td.textContent="هنوز درخواستی ثبت نشده است.";tr.append(td);rows.append(tr);return;}
+  for(const item of data){
+   const tr=document.createElement("tr");
+   [item.customerName,item.phone,item.requestType,faStatus[item.status]||item.status,item.createdAt?.toDate?item.createdAt.toDate().toLocaleDateString("fa-IR"):"—"].forEach(v=>{const td=document.createElement("td");td.textContent=v||"—";tr.append(td)});
+   const td=document.createElement("td"),wrap=document.createElement("div");wrap.className="actions";const select=document.createElement("select");
+   Object.entries(faStatus).forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;select.append(o)});select.value=item.status||"new";
+   const save=document.createElement("button");save.className="btn small";save.textContent="ذخیره وضعیت";save.addEventListener("click",async()=>{try{await db.collection("requests").doc(item.id).update({status:select.value});message("dataMsg","وضعیت به‌روزرسانی شد.");await loadRows()}catch(e){message("dataMsg","خطا در ذخیره وضعیت؛ قوانین Firestore را بررسی کنید.")}});
+   wrap.append(select,save);td.append(wrap);tr.append(td);rows.append(tr);
+  }
+ }catch(e){message("dataMsg","دریافت اطلاعات ناموفق بود؛ تنظیمات و قوانین Firestore را بررسی کنید.");}
 }
-$("loginBtn").addEventListener("click",async()=>{if(!client)return;message("loginMsg","");const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){message("loginMsg","ورود انجام نشد؛ ایمیل و رمز را بررسی کنید.");return;}await showDashboard()});
-$("logoutBtn").addEventListener("click",async()=>{await client.auth.signOut();$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden")});
-$("addBtn").addEventListener("click",async()=>{const customer_name=$("customer").value.trim(),phone=$("phone").value.trim();if(!customer_name||!phone){message("formMsg","نام و شماره تماس را وارد کنید.");return;}const {error}=await client.from("requests").insert({customer_name,phone,request_type:$("kind").value,status:$("status").value,notes:$("notes").value.trim()});message("formMsg",error?"ثبت نشد: "+error.message:"درخواست ثبت شد.");if(!error){["customer","phone","notes"].forEach(id=>$(id).value="");await loadRows()}});
-setup();if(client)showDashboard();
+$("loginBtn").addEventListener("click",async()=>{if(!auth)return;message("loginMsg","");try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value);await showDashboard()}catch(e){message("loginMsg","ورود انجام نشد؛ ایمیل، رمز و فعال بودن Email/Password را بررسی کنید.")}});
+$("logoutBtn").addEventListener("click",async()=>{await auth.signOut();$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden")});
+$("addBtn").addEventListener("click",async()=>{const customerName=$("customer").value.trim(),phone=$("phone").value.trim();if(!customerName||!phone){message("formMsg","نام و شماره تماس را وارد کنید.");return;}try{await db.collection("requests").add({customerName,phone,requestType:$("kind").value,status:$("status").value,notes:$("notes").value.trim(),createdAt:firebase.firestore.FieldValue.serverTimestamp()});message("formMsg","درخواست ثبت شد.");["customer","phone","notes"].forEach(id=>$(id).value="");await loadRows()}catch(e){message("formMsg","ثبت نشد؛ قوانین Firestore یا اتصال را بررسی کنید.")}});
+setup();if(auth)auth.onAuthStateChanged(user=>{if(user)showDashboard();});
 </script>
 </body></html>
